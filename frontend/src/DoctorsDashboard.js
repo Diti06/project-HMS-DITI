@@ -1006,6 +1006,15 @@ export default function DoctorsDashboard() {
             <Button colorScheme="green" onClick={handleCompletePatient}>
               Mark Complete
             </Button>
+            <Button colorScheme="blue"
+             onClick={() => {
+                 onClose(); // close modal
+                navigate(`/patient-history/${selectedPatient.institute_id}`); // navigate to patient history page
+              }}  
+             >
+               History
+             </Button>
+
           </ModalFooter>
         </ModalContent>
       </Modal>

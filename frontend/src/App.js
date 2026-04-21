@@ -22,6 +22,7 @@ import AddMedicine from './AddMedicine';
 import InventoryList from './InventoryList';
 import LabTest from './LabTest';
 import AllPatients from './AllPatients';
+import PatientHistory from './PatientHistory';
 import PatientLabReports from "./PatientLabReports";
 import UploadLabReports from "./UploadLabReports";
 
@@ -118,6 +119,18 @@ function AppContent({ isLoggedIn, username, role, handleLogout, onLogin }) {
               )
             }
           />
+          #patient history visible to docter only
+          <Route
+            path="/doctor/patient-history/:id"
+            element={
+              isLoggedIn && role === 'doctor' ? (
+                <PatientHistory />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+
           {/* Admin uses its own full-screen layout (with its built-in sidebar) */}
           <Route
             path="/admin/*"
